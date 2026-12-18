@@ -1,12 +1,10 @@
 name: Build document
 
-# Private repositories have a limited Actions minutes budget: keep only
-# workflow_dispatch there if every push should not cost a build.
+# Other branches build only on demand (Run workflow), to save Actions minutes.
 on:
   push:
     branches: [main]
     tags: ['v*']
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -33,7 +31,7 @@ jobs:
           retention-days: 30
 
   release:
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     permissions:

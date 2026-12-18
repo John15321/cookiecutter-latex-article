@@ -1,35 +1,35 @@
 {% if cookiecutter.language == 'polish' -%}
 # {{ cookiecutter.document_title }}
 
-{{ cookiecutter.document_subtitle }}. Dokument w~LaTeX na bazie
+{{ cookiecutter.document_subtitle }}. Dokument w LaTeX na bazie
 [KOMA-Script `scrartcl`](https://ctan.org/pkg/scrartcl).
 
 [Pobierz bieżący PDF](https://github.com/{{ cookiecutter.github_owner }}/{{ cookiecutter.project_slug }}/releases/download/latest/{{ cookiecutter.pdf_name }}.pdf).
 
 ## Pisanie
 
-`main.tex` zawiera preambułę, metadane i~kolejność rozdziałów. Treść jest
-w~`sources/`, ilustracje w~`figures/`, a~źródła w~`references.bib`.
+`main.tex` zawiera preambułę, metadane i kolejność rozdziałów. Treść jest
+w `sources/`, ilustracje w `figures/`, a źródła w `references.bib`.
 
 - Cytowania: `\autocite{klucz}`. Przypis kończy się numerem wpisu
-  w~bibliografii, a~bibliografia pojawia się po pierwszym cytowaniu.
+  w bibliografii, a bibliografia pojawia się po pierwszym cytowaniu.
 - Cytaty: `\enquote{...}` (polskie cudzysłowy).
-- Odsyłacze: `\label{sec:...}` i~`\ref{sec:...}` zamiast ręcznej numeracji.
-- Ramki: środowisko `keypoints` z~tytułem jako argumentem.
+- Odsyłacze: `\label{sec:...}` i `\ref{sec:...}` zamiast ręcznej numeracji.
+- Ramki: środowisko `keypoints` z tytułem jako argumentem.
 - Tabele: `booktabs` (`\toprule`, `\midrule`, `\bottomrule`).
 
-Polskie znaki, dzielenie wyrazów i~nazwy sekcji obsługują Babel i~kodowanie
-T1. Marginesy i~nagłówki ustawia KOMA-Script, bez `geometry` i~`titlesec`.
-Znaki specjalne LaTeX w~tytule i~tekście zapisuj jako `\%`, `\&`, `\_`.
+Polskie znaki, dzielenie wyrazów i nazwy sekcji obsługują Babel i kodowanie
+T1. Marginesy i nagłówki ustawia KOMA-Script, bez `geometry` i `titlesec`.
+Znaki specjalne LaTeX w tytule i tekście zapisuj jako `\%`, `\&`, `\_`.
 
 W VS Code zainstaluj zalecane rozszerzenie LaTeX Workshop. Zapis przebudowuje
-dokument w~kontenerze, a~podgląd PDF działa w~zakładce edytora.
+dokument w kontenerze, a podgląd PDF działa w zakładce edytora.
 Ctrl+Shift+B uruchamia zadanie **Build document**.
 
 ## Budowanie
 
-Wymagane są Make i~Podman (albo Docker). Lokalna instalacja TeX nie jest
-potrzebna: obraz z~TeX Live powstaje przy pierwszym budowaniu.
+Wymagane są Make i Podman (albo Docker). Lokalna instalacja TeX nie jest
+potrzebna: obraz z TeX Live powstaje przy pierwszym budowaniu.
 {%- else -%}
 # {{ cookiecutter.document_title }}
 
@@ -80,15 +80,17 @@ the TeX Live image is built on first use.
 {% if cookiecutter.language == 'polish' -%}
 Silnik wskazuje zmienna `ENGINE`, nazwę obrazu zmienna `IMAGE`.
 
-GitHub Actions sprawdza dokument przy każdym pushu i~pull requeście.
-Push na `main` publikuje bieżący szkic w~wydaniu `latest`, a~tag `v*` tworzy
-wydanie wersjonowane.
+GitHub Actions buduje dokument automatycznie tylko po pushu na `main`
+i publikuje go w wydaniu `latest`. Tag `v*` tworzy wydanie wersjonowane.
+Inne gałęzie, np. z pull requestów, budujesz na żądanie przyciskiem
+**Run workflow** w zakładce Actions albo `gh workflow run build.yaml --ref <gałąź>`.
 {%- else -%}
 Select the engine with the `ENGINE` variable and the image name with `IMAGE`.
 
-GitHub Actions checks the document on every push and pull request. A push to
-`main` publishes the current draft in the `latest` release, and a `v*` tag
-creates a versioned release.
+GitHub Actions builds automatically only on pushes to `main`, publishing the
+draft in the `latest` release. A `v*` tag creates a versioned release. Other
+branches, such as pull request branches, build on demand with **Run workflow**
+in the Actions tab or `gh workflow run build.yaml --ref <branch>`.
 {%- endif %}
 
 ---

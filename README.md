@@ -35,9 +35,9 @@ Full renders: [`preview/example-en.pdf`](preview/example-en.pdf) and
   missing hyphenation patterns fail the run, not only a missing PDF.
 - **VS Code**: LaTeX Workshop builds through the container on save, SyncTeX
   works because paths are identical inside and outside the container.
-- **GitHub Actions**: checks every push and pull request, publishes the draft
-  as the rolling `latest` release from `main`, and a versioned release from
-  `v*` tags.
+- **GitHub Actions**: builds automatically only on `main` (rolling `latest`
+  release) and `v*` tags (versioned release). Other branches, including pull
+  requests, build on demand, to save Actions minutes.
 - **Agent instructions**: `AGENTS.md` (shared rules for writing, sources and
   verification), with `CLAUDE.md` and Copilot instructions pointing to it.
 
@@ -94,8 +94,8 @@ make help         # every target
 ```
 
 Missing TeX packages go into `Containerfile`, followed by `make image`.
-Private repositories have a limited Actions minutes budget: trim the
-workflow's `on:` block to `workflow_dispatch` if every push should not build.
+To build a pull request branch in CI, run the workflow on it from the Actions
+tab or with `gh workflow run build.yaml --ref <branch>`.
 
 ## Origin
 
