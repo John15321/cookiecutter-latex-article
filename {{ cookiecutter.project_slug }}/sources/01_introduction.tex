@@ -1,0 +1,41 @@
+{% if cookiecutter.language == 'polish' -%}
+\section{Problem i~główna teza}\label{sec:introduction}
+
+\subsection{Problem}\label{sec:problem}
+
+Opisz sytuację, której dotyczy dokument. Oddzielaj ustalenia faktyczne od
+opinii. Fakty, których czytelnik nie zna, opieraj na źródłach: cytowanie
+trafia do przypisu, a~numer w~nawiasie kwadratowym odsyła do
+bibliografii\autocite{kohm-koma}.
+
+\subsection{Główna teza}\label{sec:thesis}
+
+Sformułuj tezę w~jednym akapicie, a~potem wymień obserwacje, na których się
+opiera. Każdą rozwiń w~osobnym rozdziale i~wskaż go odsyłaczem, np.\
+rozdział~\ref{sec:argument}.
+
+\subsection{Granice analizy}\label{sec:scope}
+
+Napisz, czego dokument nie obejmuje i~dlaczego. Gdy część wniosków wynika
+z~założeń, a~nie z~udokumentowanych faktów, zaznacz to tutaj.
+{%- else -%}
+\section{Problem and main thesis}\label{sec:introduction}
+
+\subsection{Problem}\label{sec:problem}
+
+Describe the situation the document addresses. Keep established facts apart
+from opinions. Back facts the reader does not already know with sources: the
+citation goes into a footnote, and the number in square brackets points to the
+bibliography\autocite{kohm-koma}.
+
+\subsection{Main thesis}\label{sec:thesis}
+
+State the thesis in one paragraph, then list the observations it rests on.
+Develop each in its own section and point to it with a cross-reference, for
+example Section~\ref{sec:argument}.
+
+\subsection{Scope}\label{sec:scope}
+
+Say what the document does not cover and why. When some conclusions follow
+from assumptions rather than documented facts, say so here.
+{%- endif %}

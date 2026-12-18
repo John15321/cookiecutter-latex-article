@@ -1,0 +1,15 @@
+{
+    "language": ["english", "polish"],
+    "author_full_name": "Jane Doe",
+    "author_affiliation": "",
+    "document_title": "{% if cookiecutter.language == 'polish' %}Tytuł dokumentu{% else %}Document title{% endif %}",
+    "document_subtitle": "{% if cookiecutter.language == 'polish' %}Podtytuł dokumentu{% else %}Document subtitle{% endif %}",
+    "document_type": "{% if cookiecutter.language == 'polish' %}Stanowisko eksperckie{% else %}Position paper{% endif %}",
+    "project_slug": "{{ cookiecutter.document_title | slugify }}",
+    "pdf_name": "{{ cookiecutter.project_slug }}",
+    "github_owner": "janedoe",
+    "license": ["MIT", "None"],
+    "_copy_without_render": [
+        ".github/workflows/*.yaml"
+    ]
+}

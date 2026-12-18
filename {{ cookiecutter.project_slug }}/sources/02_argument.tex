@@ -1,0 +1,53 @@
+{% if cookiecutter.language == 'polish' -%}
+\section{Argument}\label{sec:argument}
+
+Każdy rozdział argumentacji zaczynaj od mechanizmu: co się dzieje, dlaczego
+i~jakie ma to skutki. Krótkie akapity czyta się łatwiej niż długie wywody.
+Cytaty oznaczaj poleceniem \verb|\enquote|, które daje poprawne polskie
+cudzysłowy: \enquote{tak wygląda cytat}.
+
+Tabela ułatwia porównanie kilku wariantów (tabela~\ref{tab:comparison}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Porównanie wariantów}\label{tab:comparison}
+    \begin{tabular}{lll}
+        \toprule
+        Kryterium & Wariant A & Wariant B \\
+        \midrule
+        Koszt     & niski     & wysoki    \\
+        Kontrola  & mała      & pełna     \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Pierwsze cytowanie źródła ma pełną postać\autocite{biblatex-manual}.
+Kolejne cytowanie tego samego źródła na tej samej stronie BibLaTeX skraca do
+\enquote{Tamże}\autocite{biblatex-manual}.
+{%- else -%}
+\section{Argument}\label{sec:argument}
+
+Open each argument with the mechanism: what happens, why, and what follows from
+it. Short paragraphs read more easily than long expositions. Mark quotations
+with \verb|\enquote|, which produces the right quotation marks for the document
+language: \enquote{this is a quotation}.
+
+A table helps compare a few options (Table~\ref{tab:comparison}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of options}\label{tab:comparison}
+    \begin{tabular}{lll}
+        \toprule
+        Criterion & Option A & Option B \\
+        \midrule
+        Cost      & low      & high     \\
+        Control   & limited  & full     \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The first citation of a source appears in full\autocite{biblatex-manual}.
+BibLaTeX shortens the next citation of the same source on the same page to
+\enquote{Ibid.}\autocite{biblatex-manual}
+{%- endif %}

@@ -1,0 +1,33 @@
+{% if cookiecutter.language == 'polish' -%}
+\section{Rekomendacje}\label{sec:recommendations}
+
+Wnioski zbierz w~ramce. Każda rekomendacja powinna mówić, kto ma co zrobić,
+a~uzasadnienie wskazywać odsyłaczem.
+
+\begin{keypoints}{Proponowane działania}
+    % The box may split between recommendations, never inside one.
+    \interlinepenalty=10000
+    \begin{enumerate}
+        \item \textbf{Pierwsze działanie.}\label{rec:first} Kto, co i~do kiedy
+              (podrozdział~\ref{sec:problem}).
+        \item \textbf{Drugie działanie.} Rozwija
+              punkt~\ref{rec:first}.
+    \end{enumerate}
+\end{keypoints}
+{%- else -%}
+\section{Recommendations}\label{sec:recommendations}
+
+Collect the conclusions in a box. Each recommendation should say who should do
+what, and point to its justification with a cross-reference.
+
+\begin{keypoints}{Proposed actions}
+    % The box may split between recommendations, never inside one.
+    \interlinepenalty=10000
+    \begin{enumerate}
+        \item \textbf{First action.}\label{rec:first} Who, what and by when
+              (Section~\ref{sec:problem}).
+        \item \textbf{Second action.} Builds on
+              item~\ref{rec:first}.
+    \end{enumerate}
+\end{keypoints}
+{%- endif %}

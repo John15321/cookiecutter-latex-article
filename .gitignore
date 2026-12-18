@@ -1,0 +1,14 @@
+# Python bytecode from the hooks
+__pycache__/
+*.py[cod]
+
+# Editor / OS cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+
+# Local test renders generated outside a real cookiecutter invocation
+/rendered/
+/_test/

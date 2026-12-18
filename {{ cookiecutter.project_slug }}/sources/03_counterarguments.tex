@@ -1,0 +1,21 @@
+{% if cookiecutter.language == 'polish' -%}
+\section{Koszty, kompromisy i~kontrargumenty}\label{sec:counterarguments}
+
+\paragraph{\enquote{Najmocniejszy zarzut wobec tezy.}}
+Zacznij od najmocniejszego kontrargumentu i~przyznaj, w~czym jest trafny.
+Potem wyjaśnij, dlaczego nie zmienia wniosku.
+
+\paragraph{\enquote{Kolejny zarzut.}}
+Odpowiedź odsyłaj do rozdziału, który ją uzasadnia
+(rozdział~\ref{sec:argument}), zamiast powtarzać argumentację.
+{%- else -%}
+\section{Costs, trade-offs and counterarguments}\label{sec:counterarguments}
+
+\paragraph{\enquote{The strongest objection to the thesis.}}
+Start with the strongest counterargument and concede where it is right. Then
+explain why it does not change the conclusion.
+
+\paragraph{\enquote{Another objection.}}
+Point the reply to the section that supports it
+(Section~\ref{sec:argument}) instead of repeating the argument.
+{%- endif %}

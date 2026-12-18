@@ -1,0 +1,28 @@
+{% if cookiecutter.language == 'polish' -%}
+\addsec{Streszczenie}
+
+W~dwóch lub trzech zdaniach opisz, czego dotyczy dokument i~do jakiego
+wniosku prowadzi. Czytelnik, który skończy lekturę na tej stronie, powinien
+znać Twoje stanowisko.
+
+\begin{keypoints}{Najważniejsze tezy}
+    \begin{itemize}
+        \item Główna teza w~jednym zdaniu.
+        \item Najmocniejszy argument, który ją wspiera.
+        \item Co proponujesz zrobić.
+    \end{itemize}
+\end{keypoints}
+{%- else -%}
+\addsec{Summary}
+
+State in two or three sentences what the document is about and what it
+concludes. A reader who stops on this page should already know your position.
+
+\begin{keypoints}{Key points}
+    \begin{itemize}
+        \item The main thesis in one sentence.
+        \item The strongest argument that supports it.
+        \item What you propose to do.
+    \end{itemize}
+\end{keypoints}
+{%- endif %}

@@ -1,0 +1,133 @@
+{% raw -%}
+% EPS needs converting beforehand: the build never runs a shell.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[
+    paper=a4,
+    fontsize=11pt,
+    DIV=10,
+    parskip=half,
+    headings=normal,
+    titlepage=true,
+    numbers=noenddot
+]{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+{% endraw -%}
+{% if cookiecutter.language == 'polish' -%}
+\usepackage[english,polish]{babel}
+{% else -%}
+\usepackage[english]{babel}
+{% endif -%}
+{% raw -%}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[autostyle]{csquotes}
+\usepackage[breakable]{tcolorbox}
+\usepackage[backend=biber,style=verbose-ibid,autocite=footnote,sorting=nyt,dashed=false,labelnumber=true]{biblatex}
+\usepackage{xpatch}
+\usepackage[automark,headsepline]{scrlayer-scrpage}
+\usepackage[unicode,pdfusetitle]{hyperref}
+
+\graphicspath{{figures/}}
+\addbibresource{references.bib}
+% Long source URLs must break anywhere to fit narrow footnotes and the bibliography.
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburlucpenalty}{8000}
+\setcounter{biburllcpenalty}{7000}
+% Footnotes stay short for print readers; full addresses are in the bibliography.
+\AtEveryCitekey{\clearfield{url}\clearfield{note}}
+% Justified long URLs leave wide gaps between characters; a smaller font keeps the list compact.
+% Keep individual bibliography entries together across page breaks.
+\AtBeginBibliography{\raggedright\small\interlinepenalty=10000}
+% Numbered bibliography; every footnote ends with the entry's number so readers can find it.
+\DeclareFieldFormat{labelnumberwidth}{\mkbibbrackets{#1}}
+\defbibenvironment{bibliography}
+  {\list{\printtext[labelnumberwidth]{\printfield{labelnumber}}}
+     {\setlength{\labelwidth}{\labelnumberwidth}%
+      \setlength{\leftmargin}{\labelwidth}%
+      \setlength{\labelsep}{\biblabelsep}%
+      \addtolength{\leftmargin}{\labelsep}%
+      \setlength{\itemsep}{\bibitemsep}%
+      \setlength{\parsep}{\bibparsep}}%
+   \renewcommand*{\makelabel}[1]{\hss##1}}
+  {\endlist}
+  {\item}
+\xapptobibmacro{cite}{\setunit{\addspace}\printtext[brackets]{\printfield{labelnumber}}}{}{}
+
+% The bibliography heading is printed only once something is cited.
+\newif\ifhasreferences
+\AtDataInput{\global\hasreferencestrue}
+
+\newtcolorbox{keypoints}[2][]{
+    breakable,
+    title={#2},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colback=black!2,
+    colbacktitle=black!8,
+    colframe=black!35,
+    boxrule=0.4pt,
+    arc=0pt,
+    #1
+}
+
+\clearpairofpagestyles
+\ihead{\headmark}
+\ofoot*{\pagemark}
+{% endraw %}
+\subject{ {{- cookiecutter.document_type -}} }
+\title{ {{- cookiecutter.document_title -}} }
+\subtitle{ {{- cookiecutter.document_subtitle -}} }
+{%- if cookiecutter.author_affiliation %}
+\author{ {{- cookiecutter.author_full_name }}\\[0.3em]\normalsize {{ cookiecutter.author_affiliation -}} }
+{%- else %}
+\author{ {{- cookiecutter.author_full_name -}} }
+{%- endif %}
+\date{\today}
+{% raw %}
+% Only external links are coloured; cross-references and citations stay black.
+\definecolor{urlblue}{RGB}{0,82,165}
+\hypersetup{
+{%- endraw %}
+    pdflang={ {{- 'pl-PL' if cookiecutter.language == 'polish' else 'en-US' -}} },
+{%- raw %}
+    colorlinks=true,
+    linkcolor=.,
+    citecolor=.,
+    urlcolor=urlblue
+}
+
+% A one-page table of contents needs tighter gaps between section entries.
+\RedeclareSectionCommand[tocbeforeskip=.4em plus 1pt]{section}
+
+% A single paragraph line stranded at the top or bottom of a page breaks the reading flow.
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\begin{document}
+
+\maketitle
+
+\input{sources/summary}
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{sources/01_introduction}
+\input{sources/02_argument}
+\input{sources/03_counterarguments}
+\clearpage
+\input{sources/04_recommendations}
+
+\ifhasreferences
+    \clearpage
+    \printbibliography[heading=bibintoc]
+\fi
+
+\end{document}
+{%- endraw %}

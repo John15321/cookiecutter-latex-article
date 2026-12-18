@@ -1,0 +1,24 @@
+FROM registry.fedoraproject.org/fedora:45
+
+RUN dnf install -y --setopt=install_weak_deps=False \
+        texlive-scheme-basic \
+        'tex(scrartcl.cls)' \
+{%- if cookiecutter.language == 'polish' %}
+        'tex(polish.ldf)' \
+        'tex(hyph-pl.tex)' \
+{%- endif %}
+        'tex(lmodern.sty)' \
+        'tex(microtype.sty)' \
+        'tex(csquotes.sty)' \
+        'tex(hyperref.sty)' \
+        'tex(booktabs.sty)' \
+        'tex(tcolorbox.sty)' \
+        'tex(biblatex.sty)' \
+        biber \
+        latexmk \
+        chktex \
+        poppler-utils \
+        make \
+    && dnf clean all
+
+WORKDIR /document
